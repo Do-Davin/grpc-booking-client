@@ -120,32 +120,34 @@ export function PlacesView() {
 
           <div className="places-layout">
             <div>
-              <div className="places-canvas" aria-busy={places.status === "loading"}>
-                {places.status === "loading" && (
-                  <p className="places-status">Loading places for {branch.name}…</p>
-                )}
-                {places.status === "error" && (
-                  <p className="places-status places-error" role="alert">
-                    Could not load places for {branch.name}: {places.message}
-                  </p>
-                )}
-                {places.status === "ready" && placeList.length === 0 && (
-                  <p className="places-status">No places for {branch.name}.</p>
-                )}
-                {places.status === "ready" && placeList.length > 0 && (
-                  <PlaceScene
-                    places={placeList}
-                    selectedId={selectedId}
-                    onSelect={setSelectedId}
-                    label={`Isometric view of places in branch ${branch.name}`}
-                  />
-                )}
+              <div className="places-canvas">
+                {/* Fixed-proportion stage: its size does not depend on the
+                    request state, so loading never shortens the page. */}
+                <div className="places-stage" aria-busy={places.status === "loading"}>
+                  {places.status === "loading" && (
+                    <p className="places-status">Loading places for {branch.name}…</p>
+                  )}
+                  {places.status === "error" && (
+                    <p className="places-status places-error" role="alert">
+                      Could not load places for {branch.name}: {places.message}
+                    </p>
+                  )}
+                  {places.status === "ready" && placeList.length === 0 && (
+                    <p className="places-status">No places for {branch.name}.</p>
+                  )}
+                  {places.status === "ready" && placeList.length > 0 && (
+                    <PlaceScene
+                      places={placeList}
+                      selectedId={selectedId}
+                      onSelect={setSelectedId}
+                      label={`Isometric view of places in branch ${branch.name}`}
+                    />
+                  )}
+                </div>
               </div>
-              {places.status === "ready" && placeList.length > 0 && (
-                <p className="places-scroll-hint">
-                  Scroll the floor plan sideways to see all places.
-                </p>
-              )}
+              <p className="places-scroll-hint">
+                Scroll the floor plan sideways to see all places.
+              </p>
             </div>
 
             <aside className="places-details" aria-live="polite">
