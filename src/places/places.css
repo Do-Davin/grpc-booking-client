@@ -4,7 +4,7 @@
   --places-table: hsl(198 48% 30%);
   --places-border: hsl(220 14% 86%);
 
-  margin: 2rem 1rem 1rem;
+  margin: 1rem 1rem 1.5rem;
   padding: 1.25rem;
   border: 1px solid var(--places-border);
   border-radius: 12px;
@@ -64,7 +64,7 @@
 
 .places-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 1fr) 280px;
   gap: 1.25rem;
   align-items: start;
 }
@@ -193,83 +193,189 @@
   fill: var(--places-accent);
 }
 
-/* --- Details panel -------------------------------------------------- */
+/* --- Details panel: receipt ---------------------------------------- */
 
-.places-details {
-  padding: 1rem;
-  border: 1px solid var(--places-border);
-  border-radius: 10px;
-  background: white;
+.receipt {
+  --paper: hsl(42 55% 98%);
+  --ink: hsl(25 18% 17%);
+  --ink-soft: hsl(25 8% 42%);
+  --rule: hsl(30 14% 70%);
+  --tooth: 8px;
+
+  position: relative;
+  margin-bottom: var(--tooth);
+  padding: 1.25rem 1.25rem 1rem;
+  border-radius: 3px 3px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+  font-size: 0.875rem;
+  /* drop-shadow follows the zigzag edge, unlike box-shadow. */
+  filter: drop-shadow(0 1px 1px hsl(30 25% 20% / 0.14))
+    drop-shadow(0 6px 10px hsl(30 25% 20% / 0.08));
 }
 
-.places-details h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
+/* Zigzag tear-off edge: a row of downward triangles in the paper colour. */
+.receipt::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--tooth);
+  background: conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, transparent 0)
+    0 0 / calc(2 * var(--tooth)) 100% repeat-x;
 }
 
-.places-details dl {
+.receipt-head,
+.receipt-foot {
+  --dash: repeating-linear-gradient(90deg, var(--rule) 0 6px, transparent 6px 10px);
+  text-align: center;
+}
+
+.receipt-head {
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
+  background: var(--dash) bottom / 100% 1px no-repeat;
+}
+
+.receipt-foot {
+  padding-top: 0.8rem;
+  margin-top: 0.9rem;
+  background: var(--dash) top / 100% 1px no-repeat;
+}
+
+.receipt-title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Same minimum in both states, so clearing the selection on a branch
+   switch never changes the panel height. Longer content still grows. */
+.receipt-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 9.5rem;
+}
+
+.receipt-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--places-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.receipt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--places-accent);
+  box-shadow: 0 0 0 3px hsl(212 82% 50% / 0.18);
+}
+
+.receipt-name {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.receipt-lines {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.4rem 0.9rem;
+  gap: 0.45rem;
   margin: 0;
 }
 
-.places-details dt {
-  color: hsl(220 10% 40%);
+.receipt-lines div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
-.places-details dd {
+/* Label, dotted leader, value. */
+.receipt-lines dt {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.receipt-lines dt::after {
+  content: "";
+  flex: 1;
+  min-width: 0.75rem;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.receipt-lines dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
+  text-align: right;
 }
 
-.places-hint {
+.receipt-empty {
+  margin: auto 0;
+  text-align: center;
+}
+
+.receipt-empty-title {
   margin: 0;
-  color: hsl(220 10% 35%);
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.places-type {
-  padding: 0.1rem 0.5rem;
-  border-radius: 6px;
   font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.places-type--room {
-  background: hsl(33 60% 90%);
-  color: var(--places-room);
+.receipt-empty-hint {
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
-.places-type--table {
-  background: hsl(198 50% 90%);
-  color: var(--places-table);
-}
-
-.places-type--other {
-  background: hsl(0 0% 92%);
+.receipt-note {
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
 }
 
 .places-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  margin: 1rem 0 0;
-  padding: 0.75rem 0 0;
-  border-top: 1px solid var(--places-border);
+  justify-content: center;
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
 }
 
 .places-legend li {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .swatch {
-  width: 14px;
-  height: 14px;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
   border-radius: 3px;
   border: 1px solid hsl(0 0% 0% / 0.2);
 }
@@ -282,13 +388,17 @@
   background: hsl(24 52% 54%);
 }
 
+.swatch--other {
+  background: hsl(0 0% 70%);
+}
+
 .swatch--selected {
   background: hsl(212 70% 60%);
 }
 
 @media (max-width: 760px) {
   .places {
-    margin: 1.5rem 0.5rem 0.5rem;
+    margin: 1rem 0.5rem 0.5rem;
     padding: 0.9rem;
   }
 
@@ -298,18 +408,5 @@
 
   .places-scroll-hint {
     display: block;
-  }
-
-  /* The panel sits below the canvas here, so a height change between the
-     selected (5-row list) and unselected (hint) states would shift the page
-     when the selection clears. Reserve room for the 5-row list; longer
-     content still grows. */
-  .places-details dl,
-  .places-details .places-hint {
-    min-height: 7.5rem;
-  }
-
-  .places-details dl {
-    align-content: start;
   }
 }

@@ -2,3 +2,15 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
 }
+
+.app-title {
+  margin: 1.5rem 1rem 0;
+  font-size: 1.75rem;
+}
+
+@media (max-width: 760px) {
+  .app-title {
+    margin: 1rem 0.5rem 0;
+    font-size: 1.5rem;
+  }
+}
