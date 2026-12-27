@@ -150,45 +150,76 @@ export function PlacesView() {
               </p>
             </div>
 
-            <aside className="places-details" aria-live="polite">
-              <h3>Details</h3>
-              {selected ? (
-                <dl>
-                  <dt>Name</dt>
-                  <dd>{selected.name}</dd>
-                  <dt>Type</dt>
-                  <dd>
-                    <span className={`places-type places-type--${placeKind(selected)}`}>
-                      {placeTypeLabel(selected)}
-                    </span>
-                  </dd>
-                  <dt>Capacity</dt>
-                  <dd>{seatsLabel(selected.capacity)}</dd>
-                  <dt>Place ID</dt>
-                  <dd>{selected.id}</dd>
-                  <dt>Branch</dt>
-                  <dd>
-                    {branch.name} (ID {branch.id})
-                  </dd>
-                </dl>
-              ) : (
-                <p className="places-hint">
-                  Select a room or table to see its details. Click it, or use
-                  Tab and press Enter. Press Escape to clear.
-                </p>
-              )}
+            <aside className="places-details receipt" aria-labelledby="receipt-title">
+              <header className="receipt-head">
+                <h3 id="receipt-title" className="receipt-title">
+                  Place details
+                </h3>
+              </header>
 
-              <ul className="places-legend" aria-label="Legend">
-                <li>
-                  <span className="swatch swatch--room" /> Room
-                </li>
-                <li>
-                  <span className="swatch swatch--table" /> Table
-                </li>
-                <li>
-                  <span className="swatch swatch--selected" /> Selected
-                </li>
-              </ul>
+              {/* min-height keeps both states the same size (see CSS). */}
+              <div className="receipt-body" aria-live="polite">
+                {selected ? (
+                  <>
+                    <p className="receipt-indicator">
+                      <span className="receipt-dot" aria-hidden="true" />
+                      Selected
+                    </p>
+                    <p className="receipt-name">{selected.name}</p>
+                    <dl className="receipt-lines">
+                      <div>
+                        <dt>Branch</dt>
+                        <dd>
+                          {branch.name} (ID {branch.id})
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Place ID</dt>
+                        <dd>{selected.id}</dd>
+                      </div>
+                      <div>
+                        <dt>Type</dt>
+                        <dd>
+                          <span
+                            className={`swatch swatch--${placeKind(selected)}`}
+                            aria-hidden="true"
+                          />
+                          {placeTypeLabel(selected)}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Capacity</dt>
+                        <dd>{seatsLabel(selected.capacity)}</dd>
+                      </div>
+                    </dl>
+                  </>
+                ) : (
+                  <div className="receipt-empty">
+                    <p className="receipt-empty-title">No place selected</p>
+                    <p className="receipt-empty-hint">
+                      Click a room or table on the floor plan, or press Tab
+                      and Enter. Press Escape to clear.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <footer className="receipt-foot">
+                <ul className="places-legend" aria-label="Legend">
+                  <li>
+                    <span className="swatch swatch--room" /> Room
+                  </li>
+                  <li>
+                    <span className="swatch swatch--table" /> Table
+                  </li>
+                  <li>
+                    <span className="swatch swatch--selected" /> Selected
+                  </li>
+                </ul>
+                <p className="receipt-note">
+                  Selecting a place does not make a reservation.
+                </p>
+              </footer>
             </aside>
           </div>
         </>
