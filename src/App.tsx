@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { healthClient } from "./grpc";
+import { PlacesView } from "./places/PlacesView";
 
 function App() {
   const [response, setResponse] = useState<{
@@ -52,6 +53,8 @@ function App() {
         </>
       )}
       {error && <p>Error: {error}</p>}
+
+      <PlacesView />
     </main>
   );
 }
