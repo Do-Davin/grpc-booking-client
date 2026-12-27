@@ -76,12 +76,21 @@
   background: linear-gradient(hsl(220 30% 98%), hsl(220 20% 95%));
 }
 
+/* Same proportions as the rendered scenes, and the same height in every
+   state (loading, error, empty, ready). */
+.places-stage {
+  position: relative;
+  min-width: 560px;
+  aspect-ratio: 8 / 5;
+  max-height: 72vh;
+}
+
 .place-scene {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  min-width: 560px;
-  height: auto;
-  max-height: 72vh;
+  height: 100%;
   user-select: none;
 }
 
@@ -97,6 +106,14 @@
   padding: 2rem 1rem;
   text-align: center;
   color: hsl(220 10% 35%);
+}
+
+.places-stage > .places-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .places-error {
@@ -281,5 +298,18 @@
 
   .places-scroll-hint {
     display: block;
+  }
+
+  /* The panel sits below the canvas here, so a height change between the
+     selected (5-row list) and unselected (hint) states would shift the page
+     when the selection clears. Reserve room for the 5-row list; longer
+     content still grows. */
+  .places-details dl,
+  .places-details .places-hint {
+    min-height: 7.5rem;
+  }
+
+  .places-details dl {
+    align-content: start;
   }
 }
