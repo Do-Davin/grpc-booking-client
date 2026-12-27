@@ -3,7 +3,9 @@ version: v2
 plugins:
   - local: protoc-gen-es
     out: src/generated
-    opt: target=ts
+    opt:
+      - target=ts
+      - erasable_syntax=true
 
 inputs:
   - directory: ../booking-service/src/main/proto
